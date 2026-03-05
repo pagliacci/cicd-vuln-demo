@@ -1,0 +1,20 @@
+name: Pre-commit checks
+
+on:
+  pull_request_target: # 🔴 Проблемный триггер
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # 🔴 Ошибка архитектуры: скачиваем недоверенный код атакующего
+          ref: ${{ github.event.pull_request.head.sha }} 
+
+      - name: Run tests
+        env:
+          # 🔴 Пробрасываем секрет в окружение скрипта
+          PROD_API_KEY: ${{ secrets.PROD_API_KEY }}
+        run: bash run_tests.sh
